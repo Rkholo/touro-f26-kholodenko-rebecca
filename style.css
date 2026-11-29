@@ -141,6 +141,17 @@ main {
   text-decoration: none;
 }
 
+.cta:hover,
+.cta:focus-visible {
+  background-color: #233f64;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta {
+    transition: background-color 0.3s ease;
+  }
+}
+
 /* CONTENT BELOW THE OPENING */
 /* These sections grow naturally with their content. */
 .content-section {
