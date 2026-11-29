@@ -850,6 +850,29 @@ body:not(.calendar-page) .content-section {
   font-size: 1rem;
 }
 
+.calendar-page .upcoming-event:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .calendar-page .upcoming-event {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .calendar-page .upcoming-event:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgb(0 0 0 / 15%);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .calendar-page .upcoming-event:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgb(0 0 0 / 15%);
+  }
+}
+
 .calendar-page .upcoming-event span {
   display: block;
   font-size: 0.875rem;
