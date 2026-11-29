@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Your Family Calendar | Calendar Hub</title>
-  <link rel="stylesheet" href="style.css?v=blue-palette">
+  <link rel="stylesheet" href="style.css?v=calendar-upcoming">
 </head>
 
 <body class="page calendar-page">
@@ -49,112 +49,55 @@
     </aside>
 
     <section class="calendar-section" id="calendar">
-      <h2>November 2026</h2>
+      <section class="upcoming" aria-labelledby="upcoming-heading">
+        <div class="calendar-toolbar">
+          <h2 id="upcoming-heading">Today &amp; Upcoming</h2>
+          <a class="calendar-action" href="#add-event">+ Add Event</a>
+        </div>
+        <ul id="upcoming-events"></ul>
+      </section>
 
-      <table class="month-calendar">
-        <caption>Family events for November 2026</caption>
-
-        <thead>
-          <tr>
-            <th scope="col">Sunday</th>
-            <th scope="col">Monday</th>
-            <th scope="col">Tuesday</th>
-            <th scope="col">Wednesday</th>
-            <th scope="col">Thursday</th>
-            <th scope="col">Friday</th>
-            <th scope="col">Saturday</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr>
-            <td><time datetime="2026-11-01">1</time></td>
-            <td><time datetime="2026-11-02">2</time></td>
-            <td><time datetime="2026-11-03">3</time></td>
-            <td><time datetime="2026-11-04">4</time></td>
-            <td><time datetime="2026-11-05">5</time></td>
-            <td><time datetime="2026-11-06">6</time></td>
-            <td><time datetime="2026-11-07">7</time></td>
-          </tr>
-
-          <tr>
-            <td>
-              <time datetime="2026-11-08">8</time>
-              <p class="calendar-event">
-                <mark>Family Dinner</mark><br>
-                <time datetime="2026-11-08T18:00">6:00 PM</time>
-              </p>
-            </td>
-            <td><time datetime="2026-11-09">9</time></td>
-            <td>
-              <time datetime="2026-11-10">10</time>
-              <p class="calendar-event">
-                <mark>Soccer Practice</mark><br>
-                <time datetime="2026-11-10T16:00">4:00 PM</time>
-              </p>
-            </td>
-            <td><time datetime="2026-11-11">11</time></td>
-            <td><time datetime="2026-11-12">12</time></td>
-            <td><time datetime="2026-11-13">13</time></td>
-            <td><time datetime="2026-11-14">14</time></td>
-          </tr>
-
-          <tr>
-            <td><time datetime="2026-11-15">15</time></td>
-            <td><time datetime="2026-11-16">16</time></td>
-            <td><time datetime="2026-11-17">17</time></td>
-            <td><time datetime="2026-11-18">18</time></td>
-            <td><time datetime="2026-11-19">19</time></td>
-            <td><time datetime="2026-11-20">20</time></td>
-            <td><time datetime="2026-11-21">21</time></td>
-          </tr>
-
-          <tr>
-            <td><time datetime="2026-11-22">22</time></td>
-            <td><time datetime="2026-11-23">23</time></td>
-            <td><time datetime="2026-11-24">24</time></td>
-            <td><time datetime="2026-11-25">25</time></td>
-            <td><time datetime="2026-11-26">26</time></td>
-            <td><time datetime="2026-11-27">27</time></td>
-            <td><time datetime="2026-11-28">28</time></td>
-          </tr>
-
-          <tr>
-            <td><time datetime="2026-11-29">29</time></td>
-            <td><time datetime="2026-11-30">30</time></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="calendar-toolbar">
+        <h2 id="month-heading" aria-live="polite"></h2>
+        <div class="calendar-controls" aria-label="Month navigation" role="group">
+          <button type="button" id="previous-month">Previous</button>
+          <button type="button" id="today">Today</button>
+          <button type="button" id="next-month">Next</button>
+        </div>
+      </div>
+      <div class="month-scroll" role="region" aria-labelledby="month-heading" tabindex="0">
+        <table class="month-calendar" aria-labelledby="month-heading">
+          <thead>
+            <tr>
+              <th scope="col">Sunday</th>
+              <th scope="col">Monday</th>
+              <th scope="col">Tuesday</th>
+              <th scope="col">Wednesday</th>
+              <th scope="col">Thursday</th>
+              <th scope="col">Friday</th>
+              <th scope="col">Saturday</th>
+            </tr>
+          </thead>
+          <tbody id="month-days"></tbody>
+        </table>
+      </div>
     </section>
 
     <section class="content-section" id="members">
       <h2>Personalize Schedule</h2>
       <p>Choose a family member to update their availability below.</p>
 
-      <p id="elena-availability">
-        Elena: Available Sunday after 5 PM.
-      </p>
-      <p id="jordan-availability">
-        Jordan: Available Sunday after 6 PM.
-      </p>
+      <div id="member-availability"></div>
 
       <form id="availability-form">
         <label for="availability-member">Family member</label>
         <select id="availability-member">
-          <option value="elena">Elena</option>
-          <option value="jordan">Jordan</option>
         </select>
 
         <label for="availability-text">Availability</label>
         <input
           type="text"
           id="availability-text"
-          value="Available Sunday after 5 PM."
           placeholder="For example: Available Monday after 4 PM."
           required
         >
@@ -180,27 +123,23 @@
     </section>
 
     <section class="content-section" id="add-event">
-      <h2>Add a Family Event</h2>
+      <h2 id="event-form-heading">Add a Family Event</h2>
 
       <form id="event-form">
         <label for="event-name">Event name</label>
         <input type="text" id="event-name" name="event-name" required>
 
         <label for="event-date">Event date</label>
-        <input
-          type="date"
-          id="event-date"
-          name="event-date"
-          min="2026-11-01"
-          max="2026-11-30"
-          required
-        >
+        <input type="date" id="event-date" name="event-date" required>
 
         <label for="event-time">Event time</label>
         <input type="time" id="event-time" name="event-time" required>
 
         <label for="event-location">Location</label>
         <input type="text" id="event-location" name="event-location">
+
+        <label for="event-assignee">Who’s handling it? (optional)</label>
+        <select id="event-assignee" name="assignee"></select>
 
         <label for="event-reminder">Reminder</label>
         <select
@@ -218,6 +157,7 @@
         </p>
 
         <button type="submit">Save Event</button>
+        <button type="button" id="cancel-edit" hidden>Cancel Edit</button>
         <p id="event-status" role="status"></p>
       </form>
     </section>
@@ -228,238 +168,17 @@
   </footer>
 
 
-  <script>
-    // EVENT DELETION
-    // When I click Delete event, it removes that event from the calendar.
-    const eventForm = document.getElementById("event-form");
-    const eventStatus = document.getElementById("event-status");
-
-    function addDeleteButton(box) {
-      if (box.querySelector("button")) return;
-
-      const name = box.querySelector("mark").textContent;
-      const button = document.createElement("button");
-
-      button.type = "button";
-      button.textContent = "Delete event";
-      button.setAttribute("aria-label", "Delete " + name);
-
-      button.addEventListener("click", function () {
-        box.remove();
-        if (searchResults.childElementCount) searchForm.requestSubmit();
-        eventStatus.textContent = name + " deleted.";
-        document.getElementById("event-name").focus();
-      });
-
-      box.append(document.createElement("br"), button);
-    }
-
-    document.querySelectorAll(".calendar-event")
-      .forEach(addDeleteButton);
-
-    // ADD EVENTS
-    // When I click Save Event, the code takes what I typed in the form.
-
-    eventForm.addEventListener("submit", function (event) {
-      // Stop the browser from reloading the page when the form is submitted.
-      event.preventDefault();
-
-      // Read the form values and trim extra spaces from the name and location.
-      const nameField = document.getElementById("event-name");
-      const name = nameField.value.trim();
-      const date = document.getElementById("event-date").value;
-      const time = document.getElementById("event-time").value;
-      const location =
-        document.getElementById("event-location").value.trim();
-
-      if (!name) {
-        eventStatus.textContent = "Please enter an event name.";
-        nameField.focus();
-        return;
-      }
-
-      // Match the selected date to a day in the table using its datetime attribute.
-      const day = document.querySelector(
-        '.month-calendar td > time[datetime="' + date + '"]'
-      );
-
-      if (!day) {
-        eventStatus.textContent = "Choose a date in November 2026.";
-        return;
-      }
-
-      // Build the event box and use textContent to display the name as plain text.
-      const box = document.createElement("p");
-      box.className = "calendar-event";
-
-      const title = document.createElement("mark");
-      title.textContent = name;
-
-      const clock = document.createElement("time");
-      clock.dateTime = date + "T" + time;
-
-      // Convert the 24-hour form value to a 12-hour time with AM or PM.
-      const [hours, minutes] = time.split(":").map(Number);
-      clock.textContent =
-        (hours % 12 || 12) + ":" +
-        String(minutes).padStart(2, "0") +
-        (hours >= 12 ? " PM" : " AM");
-
-      box.append(title, document.createElement("br"), clock);
-
-      if (location) {
-        box.append(
-          document.createElement("br"),
-          document.createTextNode(location)
-        );
-      }
-
-      // Keep the reminder choice on the event element for this page session.
-      box.dataset.reminder =
-        document.getElementById("event-reminder").value;
-
-      // Put the event in the matching table cell, then clear the form for the next event.
-      addDeleteButton(box);
-      day.parentElement.append(box);
-      eventForm.reset();
-
-      // Confirm the save and scroll to the new event. Refreshing clears new events.
-      eventStatus.textContent = name + " added to the calendar.";
-      box.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-
-    // EDIT AVAILABILITY
-    const availabilityForm =
-      document.getElementById("availability-form");
-    const memberSelect =
-      document.getElementById("availability-member");
-    const availabilityInput =
-      document.getElementById("availability-text");
-    const availabilityStatus =
-      document.getElementById("availability-status");
-
-    memberSelect.addEventListener("change", function () {
-      const text = document.getElementById(
-        memberSelect.value + "-availability"
-      ).textContent.trim();
-
-      availabilityInput.value = text.slice(text.indexOf(": ") + 2);
-    });
-
-    availabilityForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      const text = availabilityInput.value.trim();
-
-      if (!text) {
-        availabilityStatus.textContent = "Please enter availability.";
-        availabilityInput.focus();
-        return;
-      }
-
-      const name = memberSelect.selectedOptions[0].textContent;
-
-      document.getElementById(
-        memberSelect.value + "-availability"
-      ).textContent = name + ": " + text;
-
-      availabilityStatus.textContent =
-        name + "’s availability updated.";
-    });
-
-    // ADD MEMBERS
-    document.getElementById("add-member-form")
-      .addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        const nameInput = document.getElementById("member-name");
-        const memberStatus = document.getElementById("member-status");
-        const name = nameInput.value.trim();
-
-        if (!name) {
-          memberStatus.textContent = "Please enter a name.";
-          nameInput.focus();
-          return;
-        }
-
-        const exists = Array.from(memberSelect.options).some(
-          option =>
-            option.textContent.toLowerCase() === name.toLowerCase()
-        );
-
-        if (exists) {
-          memberStatus.textContent = "That member is already listed.";
-          nameInput.focus();
-          return;
-        }
-
-        let id = "member-" + Date.now();
-
-        while (document.getElementById(id + "-availability")) {
-          id += "-new";
-        }
-
-        const paragraph = document.createElement("p");
-        paragraph.id = id + "-availability";
-        paragraph.textContent = name + ": Availability not set.";
-        availabilityForm.before(paragraph);
-
-        const option = document.createElement("option");
-        option.value = id;
-        option.textContent = name;
-        memberSelect.append(option);
-
-        memberSelect.value = id;
-        availabilityInput.value = "";
-        nameInput.value = "";
-
-        memberStatus.textContent = name + " added.";
-        availabilityStatus.textContent =
-          "Enter availability for " + name + ".";
-
-        availabilityInput.focus();
-      });
-
-    // Search the events currently on the calendar, including newly added ones.
-    const searchForm = document.getElementById("search-form");
-    const searchInput = document.getElementById("event-search");
-    const searchStatus = document.getElementById("search-status");
-    const searchResults = document.getElementById("search-results");
-
-    searchForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      searchResults.replaceChildren();
-      const query = searchInput.value.trim().toLowerCase();
-
-      if (!query) {
-        searchStatus.textContent = "Enter an event name.";
-        return;
-      }
-
-      const matches = [...document.querySelectorAll(".calendar-event")]
-        .filter(box => box.querySelector("mark").textContent.toLowerCase().includes(query));
-
-      searchStatus.textContent = matches.length
-        ? matches.length + (matches.length === 1 ? " event found." : " events found.")
-        : "No matching events found.";
-
-      matches.forEach(box => {
-        const day = box.closest("td").querySelector(":scope > time");
-        const item = document.createElement("li");
-        const link = document.createElement("a");
-        link.href = "#calendar";
-        link.textContent = box.querySelector("mark").textContent +
-          " · November " + day.textContent + " · " + box.querySelector("time").textContent;
-        link.addEventListener("click", function (event) {
-          event.preventDefault();
-          box.tabIndex = -1;
-          box.focus({ preventScroll: true });
-          box.scrollIntoView({ block: "center", inline: "center" });
-        });
-        item.append(link);
-        searchResults.append(item);
-      });
-    });
-  </script>
+  <dialog id="event-details" aria-labelledby="event-details-title">
+    <h2 id="event-details-title"></h2>
+    <p id="event-details-date"></p>
+    <p id="event-details-location"></p>
+    <p id="event-details-assignee"></p>
+    <div class="calendar-controls">
+      <button type="button" id="close-details">Close</button>
+      <button type="button" id="edit-event">Edit Event</button>
+      <button type="button" id="delete-event">Delete Event</button>
+    </div>
+  </dialog>
+  <script src="calendar.js"></script>
 </body>
 </html>

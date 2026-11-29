@@ -779,3 +779,98 @@ body:not(.calendar-page) .content-section {
     aspect-ratio: 16 / 9;
   }
 }
+
+/* Keep the agenda and month controls visible above the scrollable grid. */
+.calendar-page .month-scroll {
+  overflow-x: auto;
+}
+
+.calendar-page .upcoming {
+  margin-bottom: var(--space-lg);
+}
+
+.calendar-page .calendar-toolbar,
+.calendar-page .calendar-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.calendar-page .calendar-toolbar {
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.calendar-page .calendar-action,
+.calendar-page .calendar-controls button {
+  display: inline-block;
+  border: 0;
+  border-radius: 6px;
+  padding: var(--space-s) var(--space-sm);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.calendar-page #upcoming-events {
+  list-style: none;
+  display: grid;
+  gap: var(--space-s);
+}
+
+.calendar-page .upcoming-event,
+.calendar-page button.calendar-event {
+  width: 100%;
+  border: 0;
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-event);
+  color: var(--color-text);
+  padding: var(--space-s);
+  font-family: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.calendar-page .upcoming-event {
+  font-size: 1rem;
+}
+
+.calendar-page .upcoming-event span {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.calendar-page .calendar-search-result {
+  padding: var(--space-s);
+  font: inherit;
+  text-align: left;
+}
+
+.calendar-page time[aria-current="date"] {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.calendar-page #event-details {
+  margin: auto;
+  width: min(28rem, calc(100% - 2rem));
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.calendar-page #event-details .calendar-controls {
+  margin-top: var(--space-m);
+}
+
+.calendar-page #event-details::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.calendar-page #cancel-edit[hidden] {
+  display: none;
+}
