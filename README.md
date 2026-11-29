@@ -87,3 +87,9 @@ A cold start takes **1–3 minutes**. Here's why:
 |---|---|---|---|
 | Header | 1 | 13 | `grid-column: 1 / 13;` |
 | Main hero area | 1 | 13 | `grid-column: 1 / 13;` |
+
+## Animations
+
+1. Demo button color transition on the homepage — gives visitors visual feedback when they hover over or tab to the main link.
+2. Upcoming event card lift on the calendar page — signals that each card opens event details.
+3. Save confirmation fade-in on the calendar page — helps users notice when an event has been added or updated.

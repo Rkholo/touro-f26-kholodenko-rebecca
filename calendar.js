@@ -39,8 +39,10 @@ function saveCalendar(status, message) {
   try {
     localStorage.setItem(storageKey, JSON.stringify(data));
     status.textContent = message;
+    return true;
   } catch {
     status.textContent = message + " Changes could not be saved for your next visit.";
+    return false;
   }
 }
 
@@ -247,7 +249,14 @@ eventForm.addEventListener("submit", submission => {
 
   // Switch to the saved event’s month, even if the date is outside the current view.
   visibleMonth = eventDate(event);
-  saveCalendar(status, name + (editingId ? " updated." : " added to the calendar."));
+  const message = name + (editingId ? " updated." : " added to the calendar.");
+  if (saveCalendar(status, message)) {
+    // A fresh element replays the animation on each successful save.
+    const confirmation = document.createElement("span");
+    confirmation.className = "event-save-confirmation";
+    confirmation.textContent = message;
+    status.replaceChildren(confirmation);
+  }
   renderEvents();
   resetEventForm();
 });

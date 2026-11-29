@@ -908,3 +908,22 @@ body:not(.calendar-page) .content-section {
 .calendar-page #cancel-edit[hidden] {
   display: none;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .event-save-confirmation {
+    display: inline-block;
+    animation: show-event-confirmation 0.4s ease-out;
+  }
+
+  @keyframes show-event-confirmation {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
