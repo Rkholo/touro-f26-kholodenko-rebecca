@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChessQuest — Middle-Game Training</title>
+    <meta
+      name="description"
+      content="A playful middle-game chess practice mockup for Raphi."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ChessQuest home">ChessQuest</a>
+      <div class="stats" aria-label="Player statistics">
+        <span>🔥 7-day streak</span>
+        <span class="xp">240 XP</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="level-title">
+        <div>
+          <p class="eyebrow">Middle-game training</p>
+          <h1 id="level-title">Level 4: Middle-Game Momentum</h1>
+          <p class="hero-copy">
+            Find the plan. Make it count. Sharpen your middle-game skills with
+            quick lessons and satisfying challenges.
+          </p>
+          <a class="button" href="#practice">Continue to Lesson 2</a>
+        </div>
+
+        <div class="board-preview" role="img" aria-label="A sample chessboard position">
+          <span>♜</span><span>♞</span><span>♝</span><span>♛</span>
+          <span>♟</span><span>♟</span><span>♟</span><span>♟</span>
+          <span>♙</span><span>♙</span><span>♙</span><span>♙</span>
+          <span>♖</span><span>♘</span><span>♗</span><span>♕</span>
+        </div>
+      </section>
+
+      <section class="game-layout" aria-label="ChessQuest lesson dashboard">
+        <div class="lesson-road">
+          <h2>Your lesson road</h2>
+
+          <article class="lesson completed">
+            <span class="lesson-number">1</span>
+            <div>
+              <h3>Pawn Break</h3>
+              <p>Completed ✓</p>
+            </div>
+          </article>
+
+          <article class="lesson current">
+            <span class="lesson-number">2</span>
+            <div>
+              <h3>Find the Plan</h3>
+              <p>Current ●</p>
+            </div>
+          </article>
+
+          <article class="lesson locked">
+            <span class="lesson-number">3</span>
+            <div>
+              <h3>Attack a Weakness</h3>
+              <p>Locked 🔒</p>
+            </div>
+          </article>
+
+          <article class="lesson locked">
+            <span class="lesson-number">4</span>
+            <div>
+              <h3>Defend the Position</h3>
+              <p>Locked 🔒</p>
+            </div>
+          </article>
+        </div>
+
+        <article class="practice" id="practice">
+          <div class="practice-heading">
+            <div>
+              <p class="eyebrow">Today’s practice</p>
+              <h2>Find the best move</h2>
+            </div>
+            <span class="xp-pill">Level 2 · 20 XP</span>
+          </div>
+
+          <p class="position">
+            <strong>Practice position:</strong> White to make progress.
+            Which move creates the strongest central pressure?
+          </p>
+
+          <div class="choices" aria-label="Answer choices">
+            <span>A. e4</span>
+            <span>B. d4</span>
+            <span>C. b4</span>
+          </div>
+
+          <button class="answer-button" type="button" disabled>
+            Check answer
+          </button>
+        </article>
+      </section>
+
+      <section class="progress-card" aria-label="Level progress">
+        <div>
+          <p class="eyebrow">Progress</p>
+          <h2>5 of 9 moves mastered</h2>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Moves mastered" aria-valuemin="0" aria-valuemax="9" aria-valuenow="5">
+          <span></span>
+        </div>
+        <p><strong>Next goal:</strong> Finish “Find the Plan”</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built for Raphi. Think clearly, play boldly.</p>
+    </footer>
+  </body>
+</html>
