@@ -623,3 +623,10 @@ footer {
     animation: none;
   }
 }
+
+.square img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px #0003);
+}
