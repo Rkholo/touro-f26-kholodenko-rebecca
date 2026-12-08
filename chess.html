@@ -1,126 +1,260 @@
+
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ChessQuest — Middle-Game Training</title>
-    <meta
-      name="description"
-      content="A playful middle-game chess practice mockup for Raphi."
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="ChessQuest home">ChessQuest</a>
-      <div class="stats" aria-label="Player statistics">
-        <span>🔥 7-day streak</span>
-        <span class="xp">240 XP</span>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChessQuest</title>
+  <link rel="stylesheet" href="chess.css">
+</head>
+
+<body>
+
+  <header>
+    <a class="brand" href="#">♞ ChessQuest<span>.</span></a>
+
+    <nav>
+      <a href="#lessons">Lessons</a>
+      <a href="#practice">Practice</a>
+    </nav>
+
+    <div class="stats">
+      <span>🔥 7 days</span>
+      <span>⚡ 240 XP</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero section -->
+    <section class="hero">
+      <div>
+        <p class="eyebrow">LEVEL 04 / MIDDLE-GAME TRAINING</p>
+
+        <h1>Think ahead.<br>
+          <em>Play boldly.</em>
+        </h1>
+
+        <p>
+          Hey Raphi! Turn the middle game into your advantage.
+          One move, one lesson, one victory at a time.
+        </p>
+
+        <a class="button" href="#practice">
+          Continue lesson 02 →
+        </a>
       </div>
-    </header>
 
-    <main>
-      <section class="hero" aria-labelledby="level-title">
-        <div>
-          <p class="eyebrow">Middle-game training</p>
-          <h1 id="level-title">Level 4: Middle-Game Momentum</h1>
-          <p class="hero-copy">
-            Find the plan. Make it count. Sharpen your middle-game skills with
-            quick lessons and satisfying challenges.
-          </p>
-          <a class="button" href="#practice">Continue to Lesson 2</a>
-        </div>
+      <div class="art" aria-hidden="true">
+        <div class="orb"></div>
+        <div class="tiles"></div>
 
-      <div class="board-preview" role="img" aria-label="A chessboard with both sides’ pieces in their starting positions">
-  <div class="chess-board" aria-hidden="true">
-    <span>♜</span><span>♞</span><span>♝</span><span>♛</span><span>♚</span><span>♝</span><span>♞</span><span>♜</span>
-    <span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span>
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    <span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span>
-    <span>♖</span><span>♘</span><span>♗</span><span>♕</span><span>♔</span><span>♗</span><span>♘</span><span>♖</span>
-  </div>
-</div>
+        <span class="piece pawn">♟</span>
+        <span class="piece king">♚</span>
+        <span class="piece knight">♘</span>
 
-      <section class="game-layout" aria-label="ChessQuest lesson dashboard">
-        <div class="lesson-road">
-          <h2>Your lesson road</h2>
+        <span class="art-label">MAKE YOUR MOVE.</span>
+      </div>
+    </section>
 
-          <article class="lesson completed">
-            <span class="lesson-number">1</span>
-            <div>
-              <h3>Pawn Break</h3>
-              <p>Completed ✓</p>
-            </div>
-          </article>
+    <!-- Progress section -->
+    <section class="progress">
+      <div>
+        <p class="eyebrow">YOUR MOMENTUM</p>
+        <h2>5 of 9 moves mastered</h2>
+      </div>
 
-          <article class="lesson current">
-            <span class="lesson-number">2</span>
-            <div>
-              <h3>Find the Plan</h3>
-              <p>Current ●</p>
-            </div>
-          </article>
+      <div class="meter">
+        <progress value="5" max="9"
+          aria-label="Moves mastered"></progress>
+        <small>Next goal: Find the Plan</small>
+      </div>
 
-          <article class="lesson locked">
-            <span class="lesson-number">3</span>
-            <div>
-              <h3>Attack a Weakness</h3>
-              <p>Locked 🔒</p>
-            </div>
-          </article>
+      <span class="reward">★ 56%</span>
+    </section>
 
-          <article class="lesson locked">
-            <span class="lesson-number">4</span>
-            <div>
-              <h3>Defend the Position</h3>
-              <p>Locked 🔒</p>
-            </div>
-          </article>
-        </div>
+    <!-- Game dashboard -->
+    <div class="dashboard">
 
-        <article class="practice" id="practice">
-          <div class="practice-heading">
-            <div>
-              <p class="eyebrow">Today’s practice</p>
-              <h2>Find the best move</h2>
-            </div>
-            <span class="xp-pill">Level 2 · 20 XP</span>
+      <!-- Lesson road -->
+      <section id="lessons">
+        <p class="eyebrow">THE ROAD TO MASTERY</p>
+        <h2>Your lesson road</h2>
+
+        <article class="lesson done">
+          <b>✓</b>
+          <div>
+            <h3>Pawn Break</h3>
+            <small>Completed · +20 XP</small>
+            <p>Spot the right pawn break.</p>
           </div>
-
-          <p class="position">
-            <strong>Practice position:</strong> White to make progress.
-            Which move creates the strongest central pressure?
-          </p>
-
-          <div class="choices" aria-label="Answer choices">
-            <span>A. e4</span>
-            <span>B. d4</span>
-            <span>C. b4</span>
-          </div>
-
-          <button class="answer-button" type="button" disabled>
-            Check answer
-          </button>
         </article>
+
+        <article class="lesson current">
+          <b>02</b>
+          <div>
+            <h3>Find the Plan</h3>
+            <small>Current lesson · +20 XP</small>
+            <p>Identify your strongest central plan.</p>
+            <a href="#practice">Start challenge →</a>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <b>03</b>
+          <div>
+            <h3>Attack a Weakness</h3>
+            <small>Locked · +30 XP</small>
+            <p>Find a vulnerable target.</p>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <b>04</b>
+          <div>
+            <h3>Defend the Position</h3>
+            <small>Locked · +30 XP</small>
+            <p>Recognize your opponent’s threats.</p>
+          </div>
+        </article>
+
       </section>
 
-      <section class="progress-card" aria-label="Level progress">
-        <div>
-          <p class="eyebrow">Progress</p>
-          <h2>5 of 9 moves mastered</h2>
-        </div>
-        <div class="progress-track" role="progressbar" aria-label="Moves mastered" aria-valuemin="0" aria-valuemax="9" aria-valuenow="5">
-          <span></span>
-        </div>
-        <p><strong>Next goal:</strong> Finish “Find the Plan”</p>
-      </section>
-    </main>
+      <!-- Daily practice -->
+      <section id="practice" class="practice">
 
-    <footer>
-      <p>Built for Raphi. Think clearly, play boldly.</p>
-    </footer>
-  </body>
+        <div class="practice-head">
+          <div>
+            <p class="eyebrow">TODAY’S PRACTICE</p>
+            <h2>Find the plan</h2>
+          </div>
+          <span class="reward">+20 XP</span>
+        </div>
+
+        <p>
+          White to move. Which strategic idea would you explore first?
+        </p>
+
+        <!-- 8 x 8 chessboard -->
+        <div class="board" role="img"
+          aria-label="Illustrative middle-game chess position with both kings castled and central pawns facing each other">
+
+          <!-- Row 8 -->
+          <span class="square light">♜</span>
+          <span class="square dark"></span>
+          <span class="square light">♝</span>
+          <span class="square dark">♛</span>
+          <span class="square light"></span>
+          <span class="square dark">♜</span>
+          <span class="square light">♚</span>
+          <span class="square dark"></span>
+
+          <!-- Row 7 -->
+          <span class="square dark">♟</span>
+          <span class="square light">♟</span>
+          <span class="square dark">♟</span>
+          <span class="square light"></span>
+          <span class="square dark"></span>
+          <span class="square light">♟</span>
+          <span class="square dark">♟</span>
+          <span class="square light">♟</span>
+
+          <!-- Row 6 -->
+          <span class="square light"></span>
+          <span class="square dark"></span>
+          <span class="square light">♞</span>
+          <span class="square dark"></span>
+          <span class="square light"></span>
+          <span class="square dark">♞</span>
+          <span class="square light"></span>
+          <span class="square dark"></span>
+
+          <!-- Row 5 -->
+          <span class="square dark"></span>
+          <span class="square light"></span>
+          <span class="square dark"></span>
+          <span class="square light">♟</span>
+          <span class="square dark">♟</span>
+          <span class="square light"></span>
+          <span class="square dark"></span>
+          <span class="square light"></span>
+
+          <!-- Row 4 -->
+          <span class="square light"></span>
+          <span class="square dark"></span>
+          <span class="square light"></span>
+          <span class="square dark">♙</span>
+          <span class="square light">♙</span>
+          <span class="square dark"></span>
+          <span class="square light"></span>
+          <span class="square dark"></span>
+
+          <!-- Row 3 -->
+          <span class="square dark"></span>
+          <span class="square light"></span>
+          <span class="square dark">♘</span>
+          <span class="square light"></span>
+          <span class="square dark"></span>
+          <span class="square light">♘</span>
+          <span class="square dark"></span>
+          <span class="square light"></span>
+
+          <!-- Row 2 -->
+          <span class="square light">♙</span>
+          <span class="square dark">♙</span>
+          <span class="square light">♙</span>
+          <span class="square dark"></span>
+          <span class="square light"></span>
+          <span class="square dark">♙</span>
+          <span class="square light">♙</span>
+          <span class="square dark">♙</span>
+
+          <!-- Row 1 -->
+          <span class="square dark">♖</span>
+          <span class="square light"></span>
+          <span class="square dark">♗</span>
+          <span class="square light">♕</span>
+          <span class="square dark"></span>
+          <span class="square light">♖</span>
+          <span class="square dark">♔</span>
+          <span class="square light"></span>
+
+        </div>
+
+        <!-- Answer choices -->
+        <fieldset>
+          <legend>Choose a plan</legend>
+
+          <label>
+            <input type="radio" name="plan">
+            A. Develop the bishop
+          </label>
+
+          <label>
+            <input type="radio" name="plan">
+            B. Challenge the center
+          </label>
+
+          <label>
+            <input type="radio" name="plan">
+            C. Attack on the flank
+          </label>
+        </fieldset>
+
+        <button disabled>Check answer</button>
+
+        <small class="note">
+          Practice preview · answers and XP are not scored.
+        </small>
+
+      </section>
+    </div>
+
+  </main>
+
+  <footer>
+    Built for Raphi. ♞ Think clearly, play boldly.
+  </footer>
+
+</body>
 </html>
