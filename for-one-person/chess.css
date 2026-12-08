@@ -1,0 +1,625 @@
+
+/* =========================
+   DESIGN SYSTEM
+   ========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #14243c;
+  --blue: #3159e8;
+  --cream: #f5f3ec;
+  --gold: #f8cf55;
+  --soft: #dce5ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--navy);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+/* =========================
+   HEADER AND NAVIGATION
+   ========================= */
+
+header {
+  max-width: 1240px;
+  margin: auto;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: 850;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: var(--blue);
+}
+
+nav,
+.stats {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.stats span,
+.reward {
+  background: var(--gold);
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.stats span:first-child {
+  background: white;
+}
+
+/* =========================
+   MAIN LAYOUT
+   ========================= */
+
+main {
+  max-width: 1240px;
+  margin: auto;
+  padding: 0 32px 40px;
+}
+
+/* =========================
+   HERO SECTION
+   ========================= */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  min-height: 440px;
+  background: var(--navy);
+  color: white;
+  border-radius: 30px;
+  padding: 48px;
+  overflow: hidden;
+  gap: 20px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--blue);
+  margin: 0 0 10px;
+}
+
+.hero .eyebrow {
+  color: #a9bdff;
+}
+
+h1 {
+  font-size: clamp(48px, 6vw, 86px);
+  line-height: .98;
+  letter-spacing: -.065em;
+  margin: 20px 0;
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.hero p:not(.eyebrow) {
+  max-width: 420px;
+  color: #e1e8f7;
+  font-size: 18px;
+}
+
+.button {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 16px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 800;
+  margin-top: 14px;
+  transition: transform .2s, background .2s;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  background: white;
+}
+
+/* =========================
+   HERO CHESS ILLUSTRATION
+   ========================= */
+
+.art {
+  position: relative;
+  min-height: 330px;
+  isolation: isolate;
+}
+
+.orb {
+  position: absolute;
+  inset: 0 5%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #7795ff,
+    var(--blue) 65%,
+    #213ca5
+  );
+  opacity: .9;
+}
+
+.tiles {
+  position: absolute;
+  width: 88%;
+  height: 64%;
+  left: 6%;
+  top: 33%;
+
+  background: conic-gradient(
+    #e9edff 25%,
+    #233d87 0 50%,
+    #e9edff 0 75%,
+    #233d87 0
+  ) 0 0 / 25% 25%;
+
+  transform: perspective(500px)
+    rotateX(48deg)
+    rotateZ(-12deg);
+
+  border-radius: 22px;
+  box-shadow: 0 25px 35px #0005;
+}
+
+.piece {
+  position: absolute;
+  line-height: 1;
+  font-family: Georgia, serif;
+  text-shadow:
+    0 5px 0 #111d35,
+    0 16px 20px #0008;
+
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+.king {
+  font-size: clamp(130px, 20vw, 245px);
+  left: 30%;
+  top: 4%;
+  color: #fff;
+}
+
+.pawn {
+  font-size: 125px;
+  left: 5%;
+  top: 38%;
+  color: #14243c;
+}
+
+.knight {
+  font-size: 150px;
+  right: 0;
+  top: 32%;
+  color: var(--gold);
+}
+
+.art-label {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: white;
+}
+
+/* Floating chess pieces animation */
+
+@keyframes float {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+/* =========================
+   PROGRESS SECTION
+   ========================= */
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  justify-content: space-between;
+  background: white;
+  border-radius: 20px;
+  padding: 24px 30px;
+  margin: 24px 0;
+}
+
+.meter {
+  flex: 1;
+  max-width: 440px;
+}
+
+progress {
+  width: 100%;
+  height: 18px;
+  accent-color: var(--blue);
+}
+
+h2 {
+  font-size: 28px;
+  letter-spacing: -1px;
+  margin: 0 0 16px;
+}
+
+.progress h2 {
+  margin: 0;
+}
+
+/* =========================
+   GAME DASHBOARD
+   ========================= */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+}
+
+/* =========================
+   LESSON CARDS
+   ========================= */
+
+.lesson {
+  display: flex;
+  gap: 18px;
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 14px 0;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.lesson:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #14243c12;
+}
+
+.lesson b {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--soft);
+  font-size: 20px;
+}
+
+.lesson.done b {
+  background: #d8f2df;
+  color: #165a35;
+}
+
+.lesson.current {
+  background: var(--soft);
+  border-color: var(--blue);
+}
+
+.lesson.current b {
+  background: var(--blue);
+  color: white;
+}
+
+.lesson h3,
+.lesson p {
+  margin: 0;
+}
+
+.lesson small {
+  font-weight: 700;
+  color: #43536d;
+}
+
+.lesson a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #2344b8;
+  font-weight: 750;
+}
+
+/* =========================
+   DAILY PRACTICE
+   ========================= */
+
+.practice {
+  background: white;
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.practice-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+
+/* =========================
+   CHESSBOARD
+   ========================= */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1;
+  margin: 20px auto;
+  border: 8px solid var(--navy);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.square {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 4vw, 38px);
+  line-height: 1;
+  color: #111827;
+}
+
+.light {
+  background: #f5f3ec;
+}
+
+.dark {
+  background: #91a8e4;
+}
+
+/* =========================
+   ANSWER CHOICES
+   ========================= */
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  gap: 8px;
+}
+
+legend {
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+label {
+  border: 1px solid #c8d2e5;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+label:has(input:checked) {
+  background: var(--soft);
+  border-color: var(--blue);
+}
+
+button {
+  width: 100%;
+  border: 0;
+  background: var(--navy);
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+}
+
+button:disabled {
+  opacity: .65;
+}
+
+.note {
+  display: block;
+  margin-top: 8px;
+  color: #43536d;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #43536d;
+}
+
+/* =========================
+   ACCESSIBILITY
+   ========================= */
+
+:focus-visible {
+  outline: 3px solid #e09c00;
+  outline-offset: 4px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE LAYOUT
+   ========================= */
+
+@media (max-width: 760px) {
+
+  header {
+    padding: 16px;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .stats {
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  main {
+    padding: 0 16px 24px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 28px;
+    gap: 0;
+  }
+
+  .art {
+    min-height: 260px;
+  }
+
+  .king {
+    font-size: 170px;
+  }
+
+  .pawn {
+    font-size: 90px;
+  }
+
+  .knight {
+    font-size: 110px;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .progress {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .meter {
+    flex-basis: 100%;
+  }
+
+  .practice {
+    padding: 18px;
+  }
+
+  .square {
+    font-size: clamp(20px, 7vw, 38px);
+  }
+}
+
+/* Reduce motion for accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.floating-piece {
+  position: absolute;
+  font-family: Georgia, serif;
+  line-height: 1;
+  pointer-events: none;
+  animation: drift 4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 10px 8px #0005);
+}
+
+.float-one {
+  top: 0;
+  left: 8%;
+  font-size: 65px;
+  color: #f8cf55;
+  rotate: -20deg;
+}
+
+.float-two {
+  top: -5%;
+  right: 5%;
+  font-size: 75px;
+  color: #dce5ff;
+  rotate: 25deg;
+  animation-delay: -1s;
+}
+
+.float-three {
+  bottom: 5%;
+  left: 0;
+  font-size: 45px;
+  color: #a9bdff;
+  rotate: -25deg;
+  animation-delay: -2s;
+}
+
+.float-four {
+  top: 5%;
+  left: 55%;
+  font-size: 40px;
+  color: #f8cf55;
+  opacity: .65;
+  rotate: 15deg;
+  animation-delay: -3s;
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-15px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-piece {
+    animation: none;
+  }
+}
