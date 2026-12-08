@@ -562,3 +562,64 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+.floating-piece {
+  position: absolute;
+  font-family: Georgia, serif;
+  line-height: 1;
+  pointer-events: none;
+  animation: drift 4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 10px 8px #0005);
+}
+
+.float-one {
+  top: 0;
+  left: 8%;
+  font-size: 65px;
+  color: #f8cf55;
+  rotate: -20deg;
+}
+
+.float-two {
+  top: -5%;
+  right: 5%;
+  font-size: 75px;
+  color: #dce5ff;
+  rotate: 25deg;
+  animation-delay: -1s;
+}
+
+.float-three {
+  bottom: 5%;
+  left: 0;
+  font-size: 45px;
+  color: #a9bdff;
+  rotate: -25deg;
+  animation-delay: -2s;
+}
+
+.float-four {
+  top: 5%;
+  left: 55%;
+  font-size: 40px;
+  color: #f8cf55;
+  opacity: .65;
+  rotate: 15deg;
+  animation-delay: -3s;
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-15px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-piece {
+    animation: none;
+  }
+}
